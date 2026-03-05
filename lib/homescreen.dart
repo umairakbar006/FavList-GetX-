@@ -23,11 +23,36 @@ class _HomeScreenState extends State<HomeScreen> {
           style: GoogleFonts.poppins(color: Colors.black),
         ),
       ),
-      body: ListView.builder(
-        itemCount: controller.things.length,
-        itemBuilder: (context, index) {
-          return ListTile(title: Text(controller.things.toString()));
-        },
+      body: Obx(
+        () => ListView.builder(
+          itemCount: controller.things.length,
+          itemBuilder: (context, index) {
+            return Card(
+              child: ListTile(
+                onTap: () {
+                  String CurrentItem = controller.things[index].toString();
+                  if (controller.FavThings.contains(CurrentItem)) {
+                    controller.removeFavThings(CurrentItem);
+                  } else {
+                    controller.addFavThings(CurrentItem);
+                  }
+                },
+                title: Text(controller.things[index].toString()),
+                trailing: Obx(
+                  () => Icon(
+                    Icons.favorite,
+                    color:
+                        controller.FavThings.contains(
+                          controller.things[index].toString(),
+                        )
+                        ? Colors.red
+                        : Colors.grey,
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
       ),
     );
   }
