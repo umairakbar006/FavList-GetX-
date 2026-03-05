@@ -1,4 +1,6 @@
+import 'package:fav_getx/favouriteController.dart';
 import 'package:flutter/material.dart';
+import 'package:get_x/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -9,6 +11,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  FavouriteController controller = Get.put(FavouriteController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -21,9 +24,9 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       body: ListView.builder(
-        itemCount: 10,
-        itemBuilder: (context, Index) {
-          return ListTile(title: Text(Index.toString()));
+        itemCount: controller.things.length,
+        itemBuilder: (context, index) {
+          return ListTile(title: Text(controller.things.toString()));
         },
       ),
     );
